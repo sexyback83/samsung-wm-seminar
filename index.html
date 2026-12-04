@@ -1,16 +1,370 @@
-<!doctype html>
-<html lang="<!-- figma:lang -->">
-  <head>
-    <!-- figma:head-start -->
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><!-- figma:title --></title>
-    <!-- figma:head-end -->
-  </head>
-  <body>
-    <!-- figma:body-start -->
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-    <!-- figma:body-end -->
-  </body>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b4ea2">
+<title>삼성생명 WM지역단 세미나 신청</title>
+<style>
+  :root{
+    --ink:#14213d; --muted:#5b6678; --line:#d9e0ea; --bg:#eef2f8; --card:#ffffff;
+    --brand:#0b4ea2; --brand-d:#083b7d; --brand-l:#e8f0fb; --err:#b3261e; --ok:#1b7f4b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5; -webkit-text-size-adjust:100%;
+    min-height:100vh; padding:20px 14px 40px;
+  }
+  .wrap{max-width:540px;margin:0 auto}
+  header{padding:8px 4px 18px}
+  header .eyebrow{font-size:13px;font-weight:600;color:var(--brand);letter-spacing:.02em}
+  header h1{margin:4px 0 0;font-size:24px;line-height:1.3;font-weight:800}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px 20px;box-shadow:0 1px 2px rgba(20,33,61,.04)}
+  .progress{display:flex;gap:6px;margin-bottom:18px}
+  .progress span{flex:1;height:5px;border-radius:3px;background:var(--line)}
+  .progress span.on{background:var(--brand)}
+  .stepno{font-size:13px;color:var(--muted);font-weight:600}
+  h2{margin:2px 0 4px;font-size:20px;line-height:1.35}
+  h2:focus{outline:none}
+  .hint{margin:0 0 16px;color:var(--muted);font-size:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:380px){.grid{grid-template-columns:1fr}}
+  .opt{position:relative;display:block}
+  .opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .opt .box{
+    display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:12px 14px;
+    border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:600;font-size:15px;
+    transition:border-color .12s, background .12s; word-break:keep-all;
+  }
+  .opt .box small{display:block;margin-top:2px;font-weight:400;color:var(--muted);font-size:13px}
+  .opt input:checked + .box{border-color:var(--brand);background:var(--brand-l);box-shadow:inset 0 0 0 1px var(--brand)}
+  .opt input:focus-visible + .box{outline:3px solid #8db4ea;outline-offset:2px}
+  .list{display:flex;flex-direction:column;gap:10px}
+  label.field{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+  input[type=text]{
+    width:100%;height:50px;padding:0 14px;font-size:16px;font-family:inherit;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:12px;background:#fff;
+  }
+  input[type=text]:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px #cfe0f7}
+  .row{display:flex;gap:8px;align-items:center}
+  .row .num{width:22px;text-align:center;color:var(--muted);font-size:13px;font-weight:600;flex:none}
+  button{font-family:inherit;font-size:16px;cursor:pointer}
+  .btn{height:50px;border-radius:12px;border:0;font-weight:700;padding:0 20px}
+  .btn.primary{background:var(--brand);color:#fff;flex:1}
+  .btn.primary:hover:not(:disabled){background:var(--brand-d)}
+  .btn.primary:disabled{background:#a9b6c9;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn.add{width:100%;margin-top:10px;background:#fff;color:var(--brand);border:1.5px dashed #9bb8e0;font-weight:600;height:46px}
+  .btn.icon{width:44px;height:44px;padding:0;flex:none;background:#fff;border:1.5px solid var(--line);border-radius:10px;color:var(--muted);font-size:18px}
+  .nav{display:flex;gap:10px;margin-top:22px}
+  .err{margin:12px 0 0;color:var(--err);font-size:14px;font-weight:600}
+  .note{margin:16px 0 0;color:var(--muted);font-size:12.5px}
+  .empty{padding:18px;border:1.5px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;font-size:14px}
+  .summary{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .summary div{display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:15px}
+  .summary div:last-child{border-bottom:0}
+  .summary dt{flex:none;width:76px;color:var(--muted);font-weight:600;font-size:14px}
+  .summary dd{margin:0;font-weight:600;word-break:keep-all}
+  .done{text-align:center;padding:10px 0 4px}
+  .done .check{width:56px;height:56px;border-radius:50%;background:#e4f5ec;color:var(--ok);display:grid;place-items:center;margin:0 auto 12px;font-size:30px;font-weight:800}
+  .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .spin{display:inline-block;width:16px;height:16px;border:2.5px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite;vertical-align:-3px;margin-right:8px}
+  @keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">VIP · JOB SEMINAR</div>
+    <h1>삼성생명 WM지역단 세미나 신청</h1>
+  </header>
+  <main class="card" id="card" aria-live="polite"></main>
+</div>
+<div class="hp" aria-hidden="true"><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+
+<script>
+(function(){
+  "use strict";
+  var API = "https://sqcwlpmqbivfmuvhpfby.supabase.co/functions/v1/seminar-api";
+  var TOTAL = 5;
+  var NAME_RE = /^[\p{L}\p{N} ·.\-]{1,30}$/u;
+
+  var S = {
+    step: 1, branch: "", fc: "", kind: "", seminarId: "", customers: [""],
+    branches: [], seminars: [], load: "loading", submitting: false, done: null, error: ""
+  };
+
+  var dateFmt = new Intl.DateTimeFormat("ko-KR", {
+    timeZone: "Asia/Seoul", year: "numeric", month: "long", day: "numeric",
+    weekday: "short", hour: "numeric", minute: "2-digit", hour12: true
+  });
+  function fmtDate(iso){
+    var p = {};
+    dateFmt.formatToParts(new Date(iso)).forEach(function(x){ p[x.type] = x.value; });
+    return p.year + "년 " + p.month + "월 " + p.day + "일 (" + p.weekday + ") " + p.dayPeriod + " " + p.hour + ":" + p.minute;
+  }
+  function kindLabel(k){ return k === "VIP" ? "VIP 세미나" : "잡(JOB) 세미나"; }
+  function clean(s){ return String(s).normalize("NFC").replace(/\s+/g, " ").trim(); }
+  function validName(s){ return NAME_RE.test(s) && !/^[=+\-@.]/.test(s); }
+
+  function h(tag, attrs, kids){
+    var el = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function(k){
+      var v = attrs[k];
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k.slice(0,2) === "on") el.addEventListener(k.slice(2), v);
+      else if (v === true) el.setAttribute(k, "");
+      else if (v !== false && v != null) el.setAttribute(k, v);
+    });
+    (kids || []).forEach(function(c){ if (c) el.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return el;
+  }
+
+  var card = document.getElementById("card");
+  var nextBtn = null;
+  var lastView = null;
+
+  function seminarsOfKind(){ return S.seminars.filter(function(s){ return s.kind === S.kind; }); }
+  function chosenSeminar(){ return S.seminars.filter(function(s){ return s.id === S.seminarId; })[0]; }
+  function cleanedCustomers(){
+    var out = [];
+    S.customers.forEach(function(c){ var n = clean(c); if (n && out.indexOf(n) < 0) out.push(n); });
+    return out;
+  }
+
+  function stepValid(){
+    if (S.step === 1) return !!S.branch;
+    if (S.step === 2) return validName(clean(S.fc));
+    if (S.step === 3) return !!S.kind;
+    if (S.step === 4) return !!chosenSeminar() && chosenSeminar().kind === S.kind;
+    if (S.step === 5){
+      var list = cleanedCustomers();
+      return list.length >= 1 && list.every(validName) &&
+        S.customers.every(function(c){ var n = clean(c); return !n || validName(n); });
+    }
+    return true;
+  }
+  function updateNav(){ if (nextBtn) nextBtn.disabled = !stepValid() || S.submitting; }
+
+  function go(n){ S.step = n; S.error = ""; render(); }
+  function next(){
+    if (!stepValid()) return;
+    if (S.step === 3){ // 구분이 바뀌면 일정 선택 초기화
+      var cur = chosenSeminar();
+      if (cur && cur.kind !== S.kind) S.seminarId = "";
+    }
+    go(S.step + 1);
+  }
+
+  function radio(name, value, checked, title, sub, onPick){
+    return h("label", {class: "opt"}, [
+      h("input", {type: "radio", name: name, value: value, checked: checked, onchange: function(){ onPick(value); }}),
+      h("span", {class: "box"}, [title, sub ? h("small", {text: sub}) : null])
+    ]);
+  }
+
+  function head(stepNo, title, hint){
+    var bars = [];
+    for (var i = 1; i <= TOTAL; i++) bars.push(h("span", {class: i <= stepNo ? "on" : ""}));
+    return [
+      h("div", {class: "progress", "aria-hidden": "true"}, bars),
+      h("div", {class: "stepno", text: "STEP " + stepNo + " / " + TOTAL}),
+      h("h2", {id: "title", tabindex: "-1", text: title}),
+      h("p", {class: "hint", text: hint})
+    ];
+  }
+
+  function navBar(opts){
+    var kids = [];
+    if (S.step > 1) kids.push(h("button", {class: "btn ghost", type: "button", onclick: function(){ go(S.step - 1); }, text: "이전"}));
+    nextBtn = h("button", {class: "btn primary", type: "button", onclick: opts.onNext || next, text: opts.label || "다음"});
+    kids.push(nextBtn);
+    return h("div", {class: "nav"}, kids);
+  }
+
+  function render(){
+    card.textContent = "";
+    nextBtn = null;
+    var kids = [];
+
+    if (S.done){
+      var d = S.done;
+      kids.push(h("div", {class: "done"}, [
+        h("div", {class: "check", text: "✓"}),
+        h("h2", {id: "title", tabindex: "-1", text: "신청이 접수되었습니다"}),
+        h("p", {class: "hint", text: d.saved + "명 접수" + (d.duplicates ? " (이미 신청된 " + d.duplicates + "명은 제외)" : "")})
+      ]));
+      kids.push(summary(d.sem));
+      kids.push(h("div", {class: "nav"}, [
+        h("button", {class: "btn primary", type: "button", text: "추가 신청하기", onclick: function(){
+          S.step = 1; S.branch = ""; S.fc = ""; S.kind = ""; S.seminarId = ""; S.customers = [""]; S.done = null; S.error = ""; render();
+        }})
+      ]));
+    }
+    else if (S.step === 1){
+      kids = head(1, "지점을 선택해 주세요", "6개 지점 중 1개 지점만 선택할 수 있습니다.");
+      if (S.load === "error") kids.push(retryBox());
+      else {
+        var g = h("div", {class: "grid", role: "radiogroup", "aria-label": "지점"});
+        (S.branches.length ? S.branches : []).forEach(function(b){
+          g.appendChild(radio("branch", b, S.branch === b, b, null, function(v){ S.branch = v; updateNav(); }));
+        });
+        if (S.load === "loading") g.appendChild(h("div", {class: "empty", text: "불러오는 중…"}));
+        kids.push(g);
+      }
+      kids.push(navBar({}));
+    }
+    else if (S.step === 2){
+      kids = head(2, "FC 이름을 입력해 주세요", "신청하시는 FC 본인의 이름입니다.");
+      var inp = h("input", {type: "text", id: "fc", autocomplete: "off", maxlength: "30", placeholder: "예) 홍길동", value: S.fc,
+        oninput: function(e){ S.fc = e.target.value; updateNav(); },
+        onkeydown: function(e){ if (e.key === "Enter"){ e.preventDefault(); next(); } }});
+      kids.push(h("label", {class: "field", for: "fc", text: "FC 이름"}));
+      kids.push(inp);
+      kids.push(navBar({}));
+    }
+    else if (S.step === 3){
+      kids = head(3, "세미나 구분을 선택해 주세요", "VIP 세미나 또는 잡(JOB) 세미나 중 선택합니다.");
+      var g3 = h("div", {class: "grid", role: "radiogroup", "aria-label": "세미나 구분"}, [
+        radio("kind", "VIP", S.kind === "VIP", "VIP 세미나", "VIP 고객 대상", function(v){ S.kind = v; updateNav(); }),
+        radio("kind", "JOB", S.kind === "JOB", "잡(JOB) 세미나", "잡 고객 대상", function(v){ S.kind = v; updateNav(); })
+      ]);
+      kids.push(g3);
+      kids.push(navBar({}));
+    }
+    else if (S.step === 4){
+      kids = head(4, "세미나 일정을 선택해 주세요", kindLabel(S.kind) + " 일정 중 1개를 선택합니다.");
+      if (S.load === "error") kids.push(retryBox());
+      else if (S.load === "loading") kids.push(h("div", {class: "empty", text: "불러오는 중…"}));
+      else {
+        var list = seminarsOfKind();
+        if (!list.length) kids.push(h("div", {class: "empty", text: "현재 신청 가능한 " + kindLabel(S.kind) + " 일정이 없습니다."}));
+        else {
+          var l4 = h("div", {class: "list", role: "radiogroup", "aria-label": "세미나 일정"});
+          list.forEach(function(s){
+            l4.appendChild(radio("sem", s.id, S.seminarId === s.id, fmtDate(s.starts_at), s.title + (s.venue ? " · " + s.venue : ""), function(v){ S.seminarId = v; updateNav(); }));
+          });
+          kids.push(l4);
+        }
+      }
+      kids.push(navBar({}));
+    }
+    else if (S.step === 5){
+      kids = head(5, "참석 고객 이름을 입력해 주세요", "참석하시는 고객 이름을 입력합니다. 최대 10명까지 추가할 수 있습니다.");
+      var wrap = h("div", {class: "list", id: "custs"});
+      S.customers.forEach(function(c, i){
+        var row = h("div", {class: "row"}, [
+          h("span", {class: "num", text: String(i + 1)}),
+          h("input", {type: "text", autocomplete: "off", maxlength: "30", placeholder: "고객 이름", "aria-label": "고객 이름 " + (i + 1), value: c, "data-i": String(i),
+            oninput: function(e){ S.customers[i] = e.target.value; updateNav(); },
+            onkeydown: function(e){ if (e.key === "Enter"){ e.preventDefault(); if (stepValid()) next(); } }})
+        ]);
+        if (S.customers.length > 1) row.appendChild(h("button", {class: "btn icon", type: "button", "aria-label": "고객 " + (i + 1) + " 삭제", text: "✕", onclick: function(){
+          S.customers.splice(i, 1); render();
+        }}));
+        wrap.appendChild(row);
+      });
+      kids.push(wrap);
+      if (S.customers.length < 10) kids.push(h("button", {class: "btn add", type: "button", text: "+ 고객 추가", onclick: function(){
+        S.customers.push(""); render(); var ins = card.querySelectorAll("#custs input"); if (ins.length) ins[ins.length - 1].focus();
+      }}));
+      kids.push(h("p", {class: "note", text: "입력하신 고객 이름은 세미나 참석 인원 확인과 운영 목적으로만 사용됩니다."}));
+      kids.push(navBar({label: "신청 내용 확인"}));
+    }
+    else { // step 6: 확인
+      kids = [
+        h("div", {class: "progress", "aria-hidden": "true"}, [1,2,3,4,5].map(function(){ return h("span", {class: "on"}); })),
+        h("div", {class: "stepno", text: "마지막 확인"}),
+        h("h2", {id: "title", tabindex: "-1", text: "신청 내용을 확인해 주세요"}),
+        h("p", {class: "hint", text: "아래 내용으로 신청합니다."}),
+        summary(chosenSeminar())
+      ];
+      if (S.error) kids.push(h("p", {class: "err", role: "alert", text: S.error}));
+      var btns = [h("button", {class: "btn ghost", type: "button", text: "이전", onclick: function(){ go(5); }})];
+      nextBtn = h("button", {class: "btn primary", type: "button", onclick: submit});
+      nextBtn.appendChild(document.createTextNode("신청하기"));
+      btns.push(nextBtn);
+      kids.push(h("div", {class: "nav"}, btns));
+    }
+
+    kids.forEach(function(k){ card.appendChild(k); });
+    updateNav();
+    var view = S.done ? "done" : S.step;
+    if (view !== lastView){
+      lastView = view;
+      var t = document.getElementById("title");
+      if (t) t.focus({preventScroll: true});
+      if (S.step === 2 && !S.done){ var f = document.getElementById("fc"); if (f) f.focus(); }
+      window.scrollTo({top: 0});
+    }
+  }
+
+  function summary(sem){
+    var custs = S.done ? S.done.customers : cleanedCustomers();
+    var dl = h("dl", {class: "summary"});
+    function row(k, v){ dl.appendChild(h("div", null, [h("dt", {text: k}), h("dd", {text: v})])); }
+    row("지점", S.done ? S.done.branch : S.branch);
+    row("FC", S.done ? S.done.fc : clean(S.fc));
+    row("구분", sem ? kindLabel(sem.kind) : "");
+    row("일정", sem ? fmtDate(sem.starts_at) : "");
+    row("고객", custs.join(", ") + " (" + custs.length + "명)");
+    return dl;
+  }
+
+  function retryBox(){
+    return h("div", {class: "empty"}, [
+      h("p", {text: "정보를 불러오지 못했습니다. 네트워크를 확인해 주세요."}),
+      h("button", {class: "btn ghost", type: "button", text: "다시 시도", onclick: function(){ S.load = "loading"; render(); loadData(); }})
+    ]);
+  }
+
+  function loadData(){
+    var timer = setTimeout(function(){ if (S.load === "loading"){ S.load = "error"; render(); } }, 12000);
+    fetch(API, {method: "GET"})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        clearTimeout(timer);
+        if (!j.ok) throw new Error("bad");
+        S.branches = j.branches; S.seminars = j.seminars; S.load = "ready"; render();
+      })
+      .catch(function(){ clearTimeout(timer); S.load = "error"; render(); });
+  }
+
+  function submit(){
+    if (S.submitting) return;
+    S.submitting = true; S.error = "";
+    nextBtn.disabled = true;
+    nextBtn.textContent = "";
+    nextBtn.appendChild(h("span", {class: "spin"}));
+    nextBtn.appendChild(document.createTextNode("접수 중…"));
+    var payload = {
+      seminar_id: S.seminarId, branch: S.branch, fc_name: clean(S.fc),
+      customers: cleanedCustomers(), website: document.getElementById("website").value
+    };
+    var sem = chosenSeminar();
+    fetch(API, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)})
+      .then(function(r){ return r.json().catch(function(){ return {ok: false, error: "응답을 확인할 수 없습니다."}; }); })
+      .then(function(j){
+        S.submitting = false;
+        if (j.ok){
+          S.done = {saved: j.saved, duplicates: j.duplicates, sem: sem, branch: payload.branch, fc: payload.fc_name, customers: payload.customers};
+        } else {
+          S.error = j.error || "신청에 실패했습니다. 다시 시도해 주세요.";
+        }
+        render();
+      })
+      .catch(function(){
+        S.submitting = false; S.error = "네트워크 오류로 신청하지 못했습니다. 다시 시도해 주세요."; render();
+      });
+  }
+
+  render();
+  loadData();
+})();
+</script>
+</body>
 </html>
