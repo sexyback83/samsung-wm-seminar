@@ -19,19 +19,24 @@
     min-height:100vh; padding:20px 14px 40px;
   }
   .wrap{max-width:540px;margin:0 auto}
-  header{padding:8px 4px 18px}
+  header{padding:8px 4px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
   header .eyebrow{font-size:13px;font-weight:600;color:var(--brand);letter-spacing:.02em}
-  header h1{margin:4px 0 0;font-size:24px;line-height:1.3;font-weight:800}
+  header h1{margin:4px 0 0;font-size:24px;line-height:1.3;font-weight:800;word-break:keep-all}
+  .adminbtn{flex:none;height:34px;padding:0 13px;border-radius:17px;border:1.5px solid var(--line);background:#fff;color:var(--muted);font-size:13px;font-weight:700;margin-top:2px}
+  .adminbtn:hover{border-color:var(--brand);color:var(--brand)}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px 20px;box-shadow:0 1px 2px rgba(20,33,61,.04)}
-  .progress{display:flex;gap:6px;margin-bottom:18px}
+  .progress{display:flex;gap:5px;margin-bottom:18px}
   .progress span{flex:1;height:5px;border-radius:3px;background:var(--line)}
   .progress span.on{background:var(--brand)}
   .stepno{font-size:13px;color:var(--muted);font-weight:600}
   h2{margin:2px 0 4px;font-size:20px;line-height:1.35}
   h2:focus{outline:none}
+  h3{margin:22px 0 6px;font-size:16px}
   .hint{margin:0 0 16px;color:var(--muted);font-size:14px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  @media (max-width:380px){.grid{grid-template-columns:1fr}}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .col{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .colhead{font-size:13px;font-weight:700;color:var(--brand);padding:0 2px}
   .opt{position:relative;display:block}
   .opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
   .opt .box{
@@ -42,35 +47,68 @@
   .opt .box small{display:block;margin-top:2px;font-weight:400;color:var(--muted);font-size:13px}
   .opt input:checked + .box{border-color:var(--brand);background:var(--brand-l);box-shadow:inset 0 0 0 1px var(--brand)}
   .opt input:focus-visible + .box{outline:3px solid #8db4ea;outline-offset:2px}
+  @media (max-width:400px){
+    .opt .box{padding:10px 10px;font-size:14px}
+    header h1{font-size:21px}
+  }
   .list{display:flex;flex-direction:column;gap:10px}
   label.field{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
-  input[type=text]{
+  .fgroup{margin-top:14px}
+  input[type=text],input[type=tel],input[type=password],input[type=datetime-local]{
     width:100%;height:50px;padding:0 14px;font-size:16px;font-family:inherit;color:var(--ink);
     border:1.5px solid var(--line);border-radius:12px;background:#fff;
   }
-  input[type=text]:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px #cfe0f7}
+  input[type=text]:focus,input[type=tel]:focus,input[type=password]:focus,input[type=datetime-local]:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px #cfe0f7}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;cursor:pointer}
+  .chk input{width:20px;height:20px;margin:1px 0 0;flex:none}
+  .chk small{display:block;font-weight:400;color:var(--muted);font-size:13px}
   .row{display:flex;gap:8px;align-items:center}
-  .row .num{width:22px;text-align:center;color:var(--muted);font-size:13px;font-weight:600;flex:none}
+  .row .num,.crow .num{width:22px;text-align:center;color:var(--muted);font-size:13px;font-weight:600;flex:none}
+  .gap14{margin-top:14px}
+  .row input{flex:1;min-width:0;width:auto}
   button{font-family:inherit;font-size:16px;cursor:pointer}
-  .btn{height:50px;border-radius:12px;border:0;font-weight:700;padding:0 20px}
+  .btn{height:50px;border-radius:12px;border:0;font-weight:700;padding:0 20px;word-break:keep-all}
   .btn.primary{background:var(--brand);color:#fff;flex:1}
   .btn.primary:hover:not(:disabled){background:var(--brand-d)}
   .btn.primary:disabled{background:#a9b6c9;cursor:not-allowed}
   .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn.danger{background:#fff;color:var(--err);border:1.5px solid #e8b9b5}
   .btn.add{width:100%;margin-top:10px;background:#fff;color:var(--brand);border:1.5px dashed #9bb8e0;font-weight:600;height:46px}
   .btn.icon{width:44px;height:44px;padding:0;flex:none;background:#fff;border:1.5px solid var(--line);border-radius:10px;color:var(--muted);font-size:18px}
+  .btn.sm{height:40px;padding:0 12px;font-size:14px;border-radius:10px;flex:none}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
   .nav{display:flex;gap:10px;margin-top:22px}
   .err{margin:12px 0 0;color:var(--err);font-size:14px;font-weight:600}
+  .err:empty{display:none}
+  .ok{margin:12px 0 0;color:var(--ok);font-size:14px;font-weight:600}
   .note{margin:16px 0 0;color:var(--muted);font-size:12.5px}
+  .notice{margin-top:18px;padding:12px 14px;border-radius:12px;background:#fff7e6;border:1px solid #f0d9a6;color:#6b4a00;font-size:13px;line-height:1.55}
+  .notice.strong{margin-top:14px;font-size:14px;font-weight:600}
   .empty{padding:18px;border:1.5px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;font-size:14px}
-  .summary{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .empty p{margin:0 0 10px}
+  .summary{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0}
   .summary div{display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:15px}
   .summary div:last-child{border-bottom:0}
   .summary dt{flex:none;width:76px;color:var(--muted);font-weight:600;font-size:14px}
   .summary dd{margin:0;font-weight:600;word-break:keep-all}
-  .done{text-align:center;padding:10px 0 4px}
+  .done{text-align:center;padding:6px 0 14px}
+  .done h2{margin-top:0}
   .done .check{width:56px;height:56px;border-radius:50%;background:#e4f5ec;color:var(--ok);display:grid;place-items:center;margin:0 auto 12px;font-size:30px;font-weight:800}
+  .crow{display:flex;gap:8px;align-items:center}
+  .crow input{flex:1;min-width:0;width:auto}
+  .crows{display:flex;flex-direction:column;gap:10px}
+  .sem{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+  .sem.past{background:#f6f8fb;color:var(--muted)}
+  .semtop{display:flex;gap:8px;align-items:center;font-weight:700;font-size:15px}
+  .badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:800;color:#fff;background:var(--brand)}
+  .badge.job{background:#7a4cc2}
+  .semmeta{font-size:13.5px;color:var(--muted)}
+  .semact{display:flex;gap:8px;margin-top:8px}
   .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .overlay{position:fixed;inset:0;background:rgba(20,33,61,.55);display:grid;place-items:center;padding:16px;z-index:50}
+  .modal{background:#fff;border-radius:16px;width:100%;max-width:440px;max-height:92vh;overflow:auto;padding:22px 20px 20px;box-shadow:0 10px 40px rgba(20,33,61,.3)}
+  .modal:focus{outline:none}
+  .modal h2{margin-top:0}
   .spin{display:inline-block;width:16px;height:16px;border:2.5px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite;vertical-align:-3px;margin-right:8px}
   @keyframes s{to{transform:rotate(360deg)}}
 </style>
@@ -78,8 +116,11 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="eyebrow">VIP · JOB SEMINAR</div>
-    <h1>삼성생명 WM지역단 세미나 신청</h1>
+    <div>
+      <div class="eyebrow">VIP · JOB SEMINAR</div>
+      <h1>삼성생명 WM지역단 세미나 신청</h1>
+    </div>
+    <button type="button" class="adminbtn" id="adminBtn">관리자</button>
   </header>
   <main class="card" id="card" aria-live="polite"></main>
 </div>
@@ -89,14 +130,26 @@
 (function(){
   "use strict";
   var API = "https://sqcwlpmqbivfmuvhpfby.supabase.co/functions/v1/seminar-api";
-  var TOTAL = 5;
+  var TOTAL = 7;
   var NAME_RE = /^[\p{L}\p{N} ·.\-]{1,30}$/u;
+  var PHONE_RE = /^0\d{8,10}$/;
+  var TOKEN_KEY = "wm_admin_token";
+  var NAME_MSG = "이름은 한글·영문·숫자 30자 이내로 입력해 주세요. (= + - @ . 로 시작할 수 없습니다)";
+  var RESP = "소속(지점)·이름·연락처를 잘못 입력하여 발생하는 신청 누락, 연락 불가, 명단 조회·변경 불가 등의 불이익에 대한 책임은 신청자 본인에게 있습니다.";
 
+  // 신청자 화면 상태 (연락처 등 개인정보는 메모리에만 두고 저장소에 남기지 않는다)
   var S = {
-    step: 1, branch: "", fc: "", kind: "", seminarId: "", customers: [""],
-    branches: [], seminars: [], load: "loading", submitting: false, done: null, error: ""
+    view: "wizard", step: 1,
+    branch: "", fc: "", phone: "", kind: "", seminarId: "", mode: "",
+    customers: [""], changeId: null, changeName: "",
+    mine: null, mineLoad: "idle", max: 4,
+    branches: [], seminars: [], load: "loading",
+    submitting: false, busy: false, error: "", done: null, flash: null
   };
+  // 관리자 화면 상태
+  var A = { token: "", seminars: null, load: "idle", form: null, msg: "", msgOk: false };
 
+  // ---------- 공통 도구 ----------
   var dateFmt = new Intl.DateTimeFormat("ko-KR", {
     timeZone: "Asia/Seoul", year: "numeric", month: "numeric", day: "numeric",
     weekday: "short", hour: "numeric", minute: "2-digit", hour12: true
@@ -106,9 +159,24 @@
     dateFmt.formatToParts(new Date(iso)).forEach(function(x){ p[x.type] = x.value; });
     return p.year + "년 " + p.month + "월 " + p.day + "일 (" + p.weekday + ") " + p.dayPeriod + " " + p.hour + ":" + p.minute;
   }
-  function kindLabel(k){ return k === "VIP" ? "VIP 세미나" : "잡(JOB) 세미나"; }
-  function clean(s){ return String(s).normalize("NFC").replace(/\s+/g, " ").trim(); }
+  var kstFmt = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  });
+  function toKstInput(iso){
+    var p = {};
+    kstFmt.formatToParts(new Date(iso)).forEach(function(x){ p[x.type] = x.value; });
+    return p.year + "-" + p.month + "-" + p.day + "T" + p.hour + ":" + p.minute;
+  }
+  function kindLabel(k){ return k === "VIP" ? "VIP 세미나" : "JOB 세미나"; }
+  function clean(s){ return String(s == null ? "" : s).normalize("NFC").replace(/\s+/g, " ").trim(); }
   function validName(s){ return NAME_RE.test(s) && !/^[=+\-@.]/.test(s); }
+  function fmtPhone(d){
+    if (d.length === 11) return d.replace(/^(\d{3})(\d{4})(\d{4})$/, "$1-$2-$3");
+    if (d.length === 10) return d.slice(0, 2) === "02" ? d.replace(/^(\d{2})(\d{4})(\d{4})$/, "$1-$2-$3") : d.replace(/^(\d{3})(\d{3})(\d{4})$/, "$1-$2-$3");
+    if (d.length === 9) return d.replace(/^(\d{2})(\d{3})(\d{4})$/, "$1-$2-$3");
+    return d;
+  }
 
   function h(tag, attrs, kids){
     var el = document.createElement(tag);
@@ -125,48 +193,354 @@
   }
 
   var card = document.getElementById("card");
+  var wrapEl = document.querySelector(".wrap");
+  var adminBtn = document.getElementById("adminBtn");
   var nextBtn = null;
   var lastView = null;
+  var mineSeq = 0;
 
+  function api(action, data, token){
+    var headers = {"Content-Type": "application/json"};
+    if (token) headers["x-admin-token"] = token;
+    return fetch(API, {method: "POST", headers: headers, body: JSON.stringify(Object.assign({action: action}, data || {}))})
+      .then(function(r){
+        return r.json().then(
+          function(j){ j.status = r.status; return j; },
+          function(){ return {ok: false, status: r.status, error: "응답을 확인할 수 없습니다."}; }
+        );
+      })
+      .catch(function(){ return {ok: false, status: 0, error: "네트워크 오류로 처리하지 못했습니다. 다시 시도해 주세요."}; });
+  }
+  function hpv(){ return document.getElementById("website").value; }
+
+  // ---------- 팝업(모달) ----------
+  function modal(build, opts){
+    opts = opts || {};
+    return new Promise(function(resolve){
+      var prev = document.activeElement;
+      var overlay = h("div", {class: "overlay"});
+      var box = h("div", {class: "modal", role: "dialog", "aria-modal": "true", "aria-labelledby": "dlgTitle", tabindex: "-1"});
+      var closed = false;
+      function close(v){
+        if (closed) return;
+        closed = true;
+        document.removeEventListener("keydown", onKey, true);
+        overlay.remove();
+        wrapEl.removeAttribute("inert");
+        if (prev && prev.focus){ try { prev.focus({preventScroll: true}); } catch (e) {} }
+        resolve(v);
+      }
+      function onKey(e){
+        if (e.key === "Escape"){ e.stopPropagation(); close(opts.escValue); }
+        else if (e.key === "Tab"){
+          var f = Array.prototype.filter.call(box.querySelectorAll("button,input,[href]"), function(x){ return !x.disabled; });
+          if (!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && (document.activeElement === first || document.activeElement === box)){ e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+        }
+      }
+      build(close).forEach(function(n){ box.appendChild(n); });
+      overlay.appendChild(box);
+      document.body.appendChild(overlay);
+      wrapEl.setAttribute("inert", "");
+      document.addEventListener("keydown", onKey, true);
+      (box.querySelector("[data-autofocus]") || box).focus();
+    });
+  }
+
+  function infoList(pairs){
+    var dl = h("dl", {class: "summary"});
+    pairs.forEach(function(p){ dl.appendChild(h("div", null, [h("dt", {text: p[0]}), h("dd", {text: p[1]})])); });
+    return dl;
+  }
+
+  // 책임 고지 + 동의 팝업: 동의하면 true
+  function askConsent(){
+    return modal(function(close){
+      return [
+        h("h2", {id: "dlgTitle", text: "입력 정보 확인 및 동의"}),
+        h("p", {class: "hint", text: "아래 소속·이름·연락처가 맞는지 확인해 주세요."}),
+        infoList([["소속", S.branch], ["이름", clean(S.fc)], ["연락처", fmtPhone(S.phone)]]),
+        h("div", {class: "notice strong", text: RESP}),
+        h("div", {class: "nav"}, [
+          h("button", {class: "btn ghost", type: "button", text: "돌아가기", onclick: function(){ close(false); }}),
+          h("button", {class: "btn primary", type: "button", text: "동의하고 진행", onclick: function(){ close(true); }})
+        ])
+      ];
+    }, {escValue: false});
+  }
+
+  function askConfirm(title, text, yesLabel){
+    return modal(function(close){
+      return [
+        h("h2", {id: "dlgTitle", text: title}),
+        h("p", {class: "hint", text: text}),
+        h("div", {class: "nav"}, [
+          h("button", {class: "btn ghost", type: "button", text: "돌아가기", onclick: function(){ close(false); }}),
+          h("button", {class: "btn primary", type: "button", text: yesLabel, onclick: function(){ close(true); }})
+        ])
+      ];
+    }, {escValue: false});
+  }
+
+  function openLogin(msg){
+    modal(function(close){
+      var idI = h("input", {type: "text", id: "adm_id", autocomplete: "username", autocapitalize: "none", spellcheck: "false", maxlength: "50", "aria-label": "관리자 아이디"});
+      var pwI = h("input", {type: "password", id: "adm_pw", autocomplete: "current-password", maxlength: "200", "aria-label": "비밀번호"});
+      var err = h("p", {class: "err", role: "alert", text: msg || ""});
+      var btn = h("button", {class: "btn primary", type: "button", text: "로그인"});
+      function doLogin(){
+        var id = idI.value.trim(), pw = pwI.value;
+        if (!id || !pw){ err.textContent = "아이디와 비밀번호를 입력해 주세요."; return; }
+        btn.disabled = true; btn.textContent = "확인 중…"; err.textContent = "";
+        api("admin_login", {id: id, password: pw}).then(function(j){
+          pwI.value = "";
+          if (j.ok && j.token){ setToken(j.token); close(true); enterAdmin(); }
+          else { btn.disabled = false; btn.textContent = "로그인"; err.textContent = j.error || "로그인에 실패했습니다."; pwI.focus(); }
+        });
+      }
+      function onEnter(e){ if (e.key === "Enter"){ e.preventDefault(); doLogin(); } }
+      idI.addEventListener("keydown", onEnter); pwI.addEventListener("keydown", onEnter);
+      btn.addEventListener("click", doLogin);
+      idI.setAttribute("data-autofocus", "");
+      return [
+        h("h2", {id: "dlgTitle", text: "관리자 로그인"}),
+        h("p", {class: "hint", text: "세미나 일정을 관리하려면 로그인해 주세요."}),
+        h("div", null, [h("label", {class: "field", for: "adm_id", text: "아이디"}), idI]),
+        h("div", {class: "fgroup"}, [h("label", {class: "field", for: "adm_pw", text: "비밀번호"}), pwI]),
+        err,
+        h("div", {class: "nav"}, [
+          h("button", {class: "btn ghost", type: "button", text: "닫기", onclick: function(){ close(false); }}),
+          btn
+        ])
+      ];
+    }, {escValue: false});
+  }
+
+  // ---------- 관리자 ----------
+  function setToken(t){
+    A.token = t || "";
+    try { if (t) sessionStorage.setItem(TOKEN_KEY, t); else sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  }
+  function adminCall(action, data){
+    return api(action, data, A.token).then(function(j){
+      if (j.status === 401){
+        setToken(""); S.view = "wizard"; render();
+        openLogin("로그인이 만료되었습니다. 다시 로그인해 주세요.");
+      }
+      return j;
+    });
+  }
+  function enterAdmin(){ S.view = "admin"; A.form = null; A.msg = ""; loadAdmin(); }
+  function loadAdmin(){
+    A.load = "loading"; render();
+    adminCall("admin_seminars").then(function(j){
+      if (j.ok){ A.seminars = j.seminars; A.load = "ready"; }
+      else { A.load = "error"; A.msg = j.error || "일정을 불러오지 못했습니다."; A.msgOk = false; }
+      render();
+    });
+  }
+  function logout(){ setToken(""); A.seminars = null; A.form = null; A.msg = ""; S.view = "wizard"; render(); }
+
+  function adminField(labelText, id, input){
+    return h("div", {class: "fgroup"}, [h("label", {class: "field", for: id, text: labelText}), input]);
+  }
+  function adminForm(){
+    var f = A.form;
+    var saveBtn = h("button", {class: "btn primary", type: "button", text: "저장"});
+    var err = h("p", {class: "err", role: "alert"});
+    var titleI = h("input", {type: "text", id: "a_title", maxlength: "60", autocomplete: "off", placeholder: "예) 12월 VIP 세미나", value: f.title, oninput: function(e){ f.title = e.target.value; }});
+    var dtI = h("input", {type: "datetime-local", id: "a_dt", value: f.local, oninput: function(e){ f.local = e.target.value; }, onchange: function(e){ f.local = e.target.value; }});
+    var venueI = h("input", {type: "text", id: "a_venue", maxlength: "80", autocomplete: "off", placeholder: "예) 강남 헤리티지센터 5층", value: f.venue, oninput: function(e){ f.venue = e.target.value; }});
+    var openI = h("input", {type: "checkbox", id: "a_open", checked: f.is_open, onchange: function(e){ f.is_open = e.target.checked; }});
+    saveBtn.addEventListener("click", function(){
+      if (!f.local){ err.textContent = "일시를 입력해 주세요."; return; }
+      err.textContent = "";
+      saveBtn.disabled = true; saveBtn.textContent = "저장 중…";
+      var seminar = {kind: f.kind, title: clean(f.title), venue: clean(f.venue), starts_at: f.local + ":00+09:00", is_open: !!f.is_open};
+      if (f.id) seminar.id = f.id;
+      adminCall("admin_seminar_save", {seminar: seminar}).then(function(j){
+        if (j.ok){ A.seminars = j.seminars; A.form = null; A.msg = "저장되었습니다."; A.msgOk = true; render(); }
+        else { saveBtn.disabled = false; saveBtn.textContent = "저장"; err.textContent = j.error || "저장하지 못했습니다."; }
+      });
+    });
+    return h("div", null, [
+      h("h3", {text: f.id ? "일정 수정" : "일정 추가"}),
+      h("div", {class: "grid", role: "radiogroup", "aria-label": "구분"}, [
+        radio("akind", "VIP", f.kind === "VIP", "VIP 세미나", null, function(v){ f.kind = v; }),
+        radio("akind", "JOB", f.kind === "JOB", "JOB 세미나", null, function(v){ f.kind = v; })
+      ]),
+      adminField("제목", "a_title", titleI),
+      adminField("일시 (한국시간)", "a_dt", dtI),
+      adminField("장소", "a_venue", venueI),
+      h("div", {class: "fgroup"}, [
+        h("label", {class: "chk"}, [openI, h("span", null, ["신청 접수 중", h("small", {text: "해제하면 신청 화면에서 숨겨집니다."})])])
+      ]),
+      err,
+      h("div", {class: "nav"}, [
+        h("button", {class: "btn ghost", type: "button", text: "취소", onclick: function(){ A.form = null; A.msg = ""; render(); }}),
+        saveBtn
+      ])
+    ]);
+  }
+  function semItem(s){
+    var past = new Date(s.starts_at).getTime() < Date.now();
+    var status = past ? "지난 일정" : (s.is_open ? "접수 중" : "접수 중지");
+    return h("div", {class: "sem" + (past ? " past" : "")}, [
+      h("div", {class: "semtop"}, [h("span", {class: "badge " + s.kind.toLowerCase(), text: s.kind}), h("span", {text: fmtDate(s.starts_at)})]),
+      h("div", {class: "semmeta", text: s.title + (s.venue ? " · " + s.venue : "")}),
+      h("div", {class: "semmeta", text: "신청 " + s.applicants + "명 · " + status}),
+      h("div", {class: "semact"}, [
+        h("button", {class: "btn ghost sm", type: "button", text: "수정", onclick: function(){
+          A.form = {id: s.id, kind: s.kind, title: s.title || "", venue: s.venue || "", local: toKstInput(s.starts_at), is_open: !!s.is_open};
+          A.msg = ""; render();
+        }}),
+        h("button", {class: "btn danger sm", type: "button", text: "삭제", onclick: function(){
+          askConfirm("일정을 삭제할까요?", fmtDate(s.starts_at) + " · " + s.title + " — 삭제하면 되돌릴 수 없습니다.", "삭제").then(function(yes){
+            if (!yes) return;
+            adminCall("admin_seminar_delete", {id: s.id}).then(function(j){
+              if (j.ok){ A.seminars = j.seminars; A.msg = "삭제되었습니다."; A.msgOk = true; }
+              else { A.msg = j.error || "삭제하지 못했습니다."; A.msgOk = false; }
+              render();
+            });
+          });
+        }})
+      ])
+    ]);
+  }
+  function renderAdmin(){
+    var kids = [
+      h("div", {class: "stepno", text: "관리자"}),
+      h("h2", {id: "title", tabindex: "-1", text: "세미나 일정 관리"}),
+      h("p", {class: "hint", text: "일정을 추가·수정하면 신청 화면에 바로 반영됩니다."})
+    ];
+    if (A.msg) kids.push(h("p", {class: A.msgOk ? "ok" : "err", role: "status", text: A.msg}));
+    if (A.form){ kids.push(adminForm()); return kids; }
+    kids.push(h("button", {class: "btn add", type: "button", text: "+ 일정 추가", onclick: function(){
+      A.form = {id: null, kind: "VIP", title: "", venue: "", local: "", is_open: true}; A.msg = ""; render();
+    }}));
+    if (A.load === "loading") kids.push(h("div", {class: "empty", text: "불러오는 중…"}));
+    else if (A.load === "error") kids.push(h("div", {class: "empty"}, [h("p", {text: "일정을 불러오지 못했습니다."}), h("button", {class: "btn ghost", type: "button", text: "다시 시도", onclick: loadAdmin})]));
+    else if (!A.seminars || !A.seminars.length) kids.push(h("div", {class: "empty", text: "등록된 일정이 없습니다."}));
+    else {
+      var l = h("div", {class: "list gap14"});
+      A.seminars.forEach(function(s){ l.appendChild(semItem(s)); });
+      kids.push(l);
+    }
+    kids.push(h("div", {class: "nav"}, [
+      h("button", {class: "btn ghost", type: "button", text: "신청 화면으로", onclick: function(){ S.view = "wizard"; render(); }}),
+      h("button", {class: "btn ghost", type: "button", text: "로그아웃", onclick: logout})
+    ]));
+    return kids;
+  }
+  adminBtn.addEventListener("click", function(){
+    if (S.view === "admin"){ S.view = "wizard"; render(); }
+    else if (A.token) enterAdmin();
+    else openLogin("");
+  });
+
+  // ---------- 신청자: 상태 도우미 ----------
   function seminarsOfKind(){ return S.seminars.filter(function(s){ return s.kind === S.kind; }); }
   function chosenSeminar(){ return S.seminars.filter(function(s){ return s.id === S.seminarId; })[0]; }
+  function ident(){ return {seminar_id: S.seminarId, branch: S.branch, fc_name: clean(S.fc), fc_phone: S.phone}; }
   function cleanedCustomers(){
     var out = [];
     S.customers.forEach(function(c){ var n = clean(c); if (n && out.indexOf(n) < 0) out.push(n); });
     return out;
   }
+  function mineNames(){ return (S.mine || []).map(function(c){ return c.customer_name; }); }
+  function slots(){ return S.max - (S.mine ? S.mine.length : 0); }
+
+  // 7단계 검증: {ok, msg}
+  function problem7(){
+    if (S.mineLoad !== "ready" || !S.mine) return {ok: false, msg: ""};
+    var i, n;
+    if (S.mode === "new"){
+      if (slots() <= 0) return {ok: false, msg: ""};
+      var typed = S.customers.map(clean).filter(Boolean);
+      if (!typed.length) return {ok: false, msg: ""};
+      var existing = mineNames(), seen = {};
+      for (i = 0; i < typed.length; i++){
+        n = typed[i];
+        if (!validName(n)) return {ok: false, msg: NAME_MSG};
+        if (seen[n]) return {ok: false, msg: "같은 이름이 중복 입력되었습니다: " + n};
+        seen[n] = 1;
+        if (existing.indexOf(n) >= 0) return {ok: false, msg: "이미 등록된 고객입니다: " + n};
+      }
+      if (typed.length > slots()) return {ok: false, msg: "추가로 등록할 수 있는 인원은 " + slots() + "명입니다."};
+      return {ok: true, msg: ""};
+    }
+    var cur = S.mine.filter(function(c){ return c.id === S.changeId; })[0];
+    if (!cur) return {ok: false, msg: ""};
+    n = clean(S.changeName);
+    if (!n) return {ok: false, msg: ""};
+    if (!validName(n)) return {ok: false, msg: NAME_MSG};
+    if (n === cur.customer_name) return {ok: false, msg: "현재 이름과 같습니다. 변경할 이름을 입력해 주세요."};
+    if (S.mine.some(function(c){ return c.id !== cur.id && c.customer_name === n; })) return {ok: false, msg: "이미 등록된 고객입니다: " + n};
+    return {ok: true, msg: ""};
+  }
 
   function stepValid(){
-    if (S.step === 1) return !!S.branch;
-    if (S.step === 2) return validName(clean(S.fc));
-    if (S.step === 3) return !!S.kind;
-    if (S.step === 4) return !!chosenSeminar() && chosenSeminar().kind === S.kind;
-    if (S.step === 5){
-      var list = cleanedCustomers();
-      return list.length >= 1 && list.every(validName) &&
-        S.customers.every(function(c){ var n = clean(c); return !n || validName(n); });
+    switch (S.step){
+      case 1: return !!S.branch;
+      case 2: return validName(clean(S.fc));
+      case 3: return PHONE_RE.test(S.phone);
+      case 4: return !!S.kind;
+      case 5: return !!chosenSeminar() && chosenSeminar().kind === S.kind;
+      case 6: return S.mode === "new" || S.mode === "change";
+      case 7: return problem7().ok;
     }
     return true;
   }
-  function updateNav(){ if (nextBtn) nextBtn.disabled = !stepValid() || S.submitting; }
+  function updateNav(){
+    if (S.view !== "wizard" || S.done) return;
+    var p = S.step === 7 ? problem7() : {ok: stepValid(), msg: ""};
+    if (nextBtn) nextBtn.disabled = !p.ok || S.submitting;
+    var m = document.getElementById("fmsg");
+    if (m) m.textContent = S.error || p.msg;
+  }
+  function touch(){ S.error = ""; updateNav(); }
 
   function go(n){ S.step = n; S.error = ""; render(); }
   function next(){
-    if (!stepValid()) return;
-    if (S.step === 3){ // 구분이 바뀌면 일정 선택 초기화
+    if (!stepValid() || S.submitting) return;
+    if (S.step === 4){ // 구분이 바뀌면 일정 선택 초기화
       var cur = chosenSeminar();
       if (cur && cur.kind !== S.kind) S.seminarId = "";
     }
+    if (S.step === 6){ enter7(); return; }
     go(S.step + 1);
   }
+  function enter7(){
+    S.customers = [""]; S.changeId = null; S.changeName = ""; S.error = ""; S.step = 7;
+    loadMine();
+  }
+  function loadMine(){
+    var seq = ++mineSeq;
+    S.mineLoad = "loading"; S.mine = null; render();
+    api("list", ident()).then(function(j){
+      if (seq !== mineSeq) return;
+      if (j.ok){ S.mine = j.customers || []; if (j.max) S.max = j.max; S.mineLoad = "ready"; }
+      else { S.mineLoad = "error"; S.error = j.error || "고객 명단을 불러오지 못했습니다."; }
+      render();
+    });
+  }
+  function resetAll(){
+    mineSeq++;
+    S.step = 1; S.branch = ""; S.fc = ""; S.phone = ""; S.kind = ""; S.seminarId = ""; S.mode = "";
+    S.customers = [""]; S.changeId = null; S.changeName = ""; S.mine = null; S.mineLoad = "idle";
+    S.done = null; S.flash = null; S.error = ""; S.submitting = false; S.busy = false;
+    render();
+  }
 
+  // ---------- 신청자: 화면 조각 ----------
   function radio(name, value, checked, title, sub, onPick){
     return h("label", {class: "opt"}, [
       h("input", {type: "radio", name: name, value: value, checked: checked, onchange: function(){ onPick(value); }}),
       h("span", {class: "box"}, [title, sub ? h("small", {text: sub}) : null])
     ]);
   }
-
   function head(stepNo, title, hint){
     var bars = [];
     for (var i = 1; i <= TOTAL; i++) bars.push(h("span", {class: i <= stepNo ? "on" : ""}));
@@ -174,152 +548,328 @@
       h("div", {class: "progress", "aria-hidden": "true"}, bars),
       h("div", {class: "stepno", text: "STEP " + stepNo + " / " + TOTAL}),
       h("h2", {id: "title", tabindex: "-1", text: title}),
-      h("p", {class: "hint", text: hint})
+      hint ? h("p", {class: "hint", text: hint}) : null
     ];
   }
-
+  function notice(){ return h("div", {class: "notice"}, [h("b", {text: "[책임 고지] "}), RESP + " 신청을 완료하기 전에 동의 여부를 다시 확인합니다."]); }
   function navBar(opts){
+    opts = opts || {};
     var kids = [];
-    if (S.step > 1) kids.push(h("button", {class: "btn ghost", type: "button", onclick: function(){ go(S.step - 1); }, text: "이전"}));
+    if (S.step > 1) kids.push(h("button", {class: "btn ghost", type: "button", text: "이전", onclick: function(){ go(S.step - 1); }}));
     nextBtn = h("button", {class: "btn primary", type: "button", onclick: opts.onNext || next, text: opts.label || "다음"});
     kids.push(nextBtn);
     return h("div", {class: "nav"}, kids);
   }
+  function msgLine(){ return h("p", {class: "err", id: "fmsg", "aria-live": "polite"}); }
+  function retryBox(text, fn){
+    return h("div", {class: "empty"}, [
+      h("p", {text: text}),
+      h("button", {class: "btn ghost", type: "button", text: "다시 시도", onclick: fn})
+    ]);
+  }
+  function summary(){
+    var sem = chosenSeminar();
+    return infoList([
+      ["지점", S.branch], ["FC", clean(S.fc)], ["연락처", fmtPhone(S.phone)],
+      ["세미나", sem ? kindLabel(sem.kind) : ""], ["일정", sem ? fmtDate(sem.starts_at) : ""]
+    ]);
+  }
+  function busyBtn(btn, text){
+    btn.disabled = true; btn.textContent = "";
+    btn.appendChild(h("span", {class: "spin"}));
+    btn.appendChild(document.createTextNode(text));
+  }
 
-  function render(){
-    card.textContent = "";
-    nextBtn = null;
-    var kids = [];
-
-    if (S.done){
-      var d = S.done;
-      kids.push(h("div", {class: "done"}, [
-        h("div", {class: "check", text: "✓"}),
-        h("h2", {id: "title", tabindex: "-1", text: "신청이 접수되었습니다"}),
-        h("p", {class: "hint", text: d.saved + "명 접수" + (d.duplicates ? " (이미 신청된 " + d.duplicates + "명은 제외)" : "")})
-      ]));
-      kids.push(summary(d.sem));
-      kids.push(h("div", {class: "nav"}, [
-        h("button", {class: "btn primary", type: "button", text: "추가 신청하기", onclick: function(){
-          S.step = 1; S.branch = ""; S.fc = ""; S.kind = ""; S.seminarId = ""; S.customers = [""]; S.done = null; S.error = ""; render();
-        }})
-      ]));
-    }
-    else if (S.step === 1){
-      kids = head(1, "지점을 선택해 주세요", "6개 지점 중 1개 지점만 선택할 수 있습니다.");
-      if (S.load === "error") kids.push(retryBox());
+  function renderStep(){
+    var n = S.step, kids, i;
+    if (n === 1){
+      kids = head(1, "지점을 선택해 주세요", "본인이 소속한 지점을 선택해 주세요.");
+      if (S.load === "error") kids.push(retryBox("정보를 불러오지 못했습니다. 네트워크를 확인해 주세요.", function(){ S.load = "loading"; render(); loadData(); }));
+      else if (S.load === "loading") kids.push(h("div", {class: "empty", text: "불러오는 중…"}));
       else {
-        var g = h("div", {class: "grid", role: "radiogroup", "aria-label": "지점"});
-        (S.branches.length ? S.branches : []).forEach(function(b){
-          g.appendChild(radio("branch", b, S.branch === b, b, null, function(v){ S.branch = v; updateNav(); }));
-        });
-        if (S.load === "loading") g.appendChild(h("div", {class: "empty", text: "불러오는 중…"}));
-        kids.push(g);
+        var left = [], right = [];
+        S.branches.forEach(function(b){ (b.indexOf("헤리티지") === 0 ? left : right).push(b); });
+        var col = function(title, arr){
+          var c = h("div", {class: "col", role: "radiogroup", "aria-label": title}, [h("div", {class: "colhead", text: title})]);
+          arr.forEach(function(b){ c.appendChild(radio("branch", b, S.branch === b, b, null, function(v){ S.branch = v; updateNav(); })); });
+          return c;
+        };
+        kids.push(h("div", {class: "cols"}, [col("헤리티지", left), col("타워펠리스", right)]));
       }
-      kids.push(navBar({}));
+      kids.push(notice());
+      kids.push(navBar());
     }
-    else if (S.step === 2){
+    else if (n === 2){
       kids = head(2, "FC 이름을 입력해 주세요", "신청하시는 FC 본인의 이름입니다.");
-      var inp = h("input", {type: "text", id: "fc", autocomplete: "off", maxlength: "30", placeholder: "예) 홍길동", value: S.fc,
-        oninput: function(e){ S.fc = e.target.value; updateNav(); },
-        onkeydown: function(e){ if (e.key === "Enter"){ e.preventDefault(); next(); } }});
       kids.push(h("label", {class: "field", for: "fc", text: "FC 이름"}));
-      kids.push(inp);
-      kids.push(navBar({}));
+      kids.push(h("input", {type: "text", id: "fc", autocomplete: "off", maxlength: "30", placeholder: "예) 홍길동", value: S.fc,
+        oninput: function(e){ S.fc = e.target.value; updateNav(); },
+        onkeydown: function(e){ if (e.key === "Enter"){ e.preventDefault(); next(); } }}));
+      kids.push(notice());
+      kids.push(navBar());
     }
-    else if (S.step === 3){
-      kids = head(3, "세미나 구분을 선택해 주세요", "VIP 세미나 또는 잡(JOB) 세미나 중 선택합니다.");
-      var g3 = h("div", {class: "grid", role: "radiogroup", "aria-label": "세미나 구분"}, [
-        radio("kind", "VIP", S.kind === "VIP", "VIP 세미나", "VIP 고객 대상", function(v){ S.kind = v; updateNav(); }),
-        radio("kind", "JOB", S.kind === "JOB", "잡(JOB) 세미나", "잡 고객 대상", function(v){ S.kind = v; updateNav(); })
-      ]);
-      kids.push(g3);
-      kids.push(navBar({}));
+    else if (n === 3){
+      kids = head(3, "연락처를 입력해 주세요", "'-' 없이 숫자만 입력해 주세요.");
+      kids.push(h("label", {class: "field", for: "phone", text: "연락처"}));
+      kids.push(h("input", {type: "tel", id: "phone", inputmode: "numeric", autocomplete: "off", maxlength: "11", placeholder: "예) 01012345678", value: S.phone,
+        oninput: function(e){
+          var d = e.target.value.replace(/\D/g, "").slice(0, 11);
+          if (d !== e.target.value) e.target.value = d;
+          S.phone = d; updateNav();
+        },
+        onkeydown: function(e){ if (e.key === "Enter"){ e.preventDefault(); next(); } }}));
+      kids.push(h("p", {class: "note", text: "연락처는 신청자 확인과 신청 내역 조회·변경 목적으로만 사용됩니다."}));
+      kids.push(notice());
+      kids.push(navBar());
     }
-    else if (S.step === 4){
-      kids = head(4, "세미나 일정을 선택해 주세요", kindLabel(S.kind) + " 일정 중 1개를 선택합니다.");
-      if (S.load === "error") kids.push(retryBox());
+    else if (n === 4){
+      kids = head(4, "세미나를 선택해 주세요", null);
+      kids.push(h("div", {class: "grid", role: "radiogroup", "aria-label": "세미나 구분"}, [
+        radio("kind", "VIP", S.kind === "VIP", "VIP 세미나", null, function(v){ S.kind = v; updateNav(); }),
+        radio("kind", "JOB", S.kind === "JOB", "JOB 세미나", null, function(v){ S.kind = v; updateNav(); })
+      ]));
+      kids.push(navBar());
+    }
+    else if (n === 5){
+      kids = head(5, "세미나 일정을 선택해 주세요", kindLabel(S.kind) + " 일정 중 1개를 선택합니다.");
+      if (S.load === "error") kids.push(retryBox("정보를 불러오지 못했습니다. 네트워크를 확인해 주세요.", function(){ S.load = "loading"; render(); loadData(); }));
       else if (S.load === "loading") kids.push(h("div", {class: "empty", text: "불러오는 중…"}));
       else {
         var list = seminarsOfKind();
         if (!list.length) kids.push(h("div", {class: "empty", text: "현재 신청 가능한 " + kindLabel(S.kind) + " 일정이 없습니다."}));
         else {
-          var l4 = h("div", {class: "list", role: "radiogroup", "aria-label": "세미나 일정"});
+          var l5 = h("div", {class: "list", role: "radiogroup", "aria-label": "세미나 일정"});
           list.forEach(function(s){
-            l4.appendChild(radio("sem", s.id, S.seminarId === s.id, fmtDate(s.starts_at), s.title + (s.venue ? " · " + s.venue : ""), function(v){ S.seminarId = v; updateNav(); }));
+            l5.appendChild(radio("sem", s.id, S.seminarId === s.id, fmtDate(s.starts_at), s.title + (s.venue ? " · " + s.venue : ""), function(v){ S.seminarId = v; updateNav(); }));
           });
-          kids.push(l4);
+          kids.push(l5);
         }
       }
-      kids.push(navBar({}));
+      kids.push(navBar());
     }
-    else if (S.step === 5){
-      kids = head(5, "참석 고객 이름을 입력해 주세요", "참석하시는 고객 이름을 입력합니다. 최대 10명까지 추가할 수 있습니다.");
+    else if (n === 6){
+      kids = head(6, "신규 / 변경을 선택해 주세요", null);
+      kids.push(h("div", {class: "grid", role: "radiogroup", "aria-label": "신청 구분"}, [
+        radio("mode", "new", S.mode === "new", "신규 신청", null, function(v){ S.mode = v; updateNav(); }),
+        radio("mode", "change", S.mode === "change", "변경 신청", null, function(v){ S.mode = v; updateNav(); })
+      ]));
+      kids.push(navBar());
+    }
+    else kids = renderStep7();
+    return kids;
+  }
+
+  function renderStep7(){
+    var kids, i;
+    var isNew = S.mode === "new";
+    if (S.mineLoad === "loading" || S.mineLoad === "idle"){
+      kids = head(7, isNew ? "고객 이름을 입력해 주세요" : "변경할 고객을 선택해 주세요", null);
+      kids.push(h("div", {class: "empty", text: "등록된 고객 명단을 불러오는 중…"}));
+      kids.push(navBar());
+      return kids;
+    }
+    if (S.mineLoad === "error"){
+      kids = head(7, isNew ? "고객 이름을 입력해 주세요" : "변경할 고객을 선택해 주세요", null);
+      kids.push(retryBox(S.error || "고객 명단을 불러오지 못했습니다.", function(){ S.error = ""; loadMine(); }));
+      kids.push(navBar());
+      return kids;
+    }
+    var cnt = S.mine.length;
+    if (isNew){
+      var room = slots();
+      kids = head(7, "고객 이름을 입력해 주세요", "한 일정에 최대 " + S.max + "명까지 등록할 수 있습니다." + (cnt ? " (현재 " + cnt + "명 등록, " + Math.max(room, 0) + "명 추가 가능)" : ""));
+      if (cnt) kids.push(h("p", {class: "note", text: "이미 등록된 고객: " + mineNames().join(", ")}));
+      if (room <= 0){
+        kids.push(h("div", {class: "empty", text: "이 일정에는 이미 " + S.max + "명이 등록되어 더 추가할 수 없습니다. 등록한 고객은 명단에서 이름을 변경하거나 취소할 수 있습니다."}));
+        var b = [h("button", {class: "btn ghost", type: "button", text: "이전", onclick: function(){ go(6); }}),
+                 h("button", {class: "btn primary", type: "button", text: "등록 명단 보기", onclick: function(){ S.done = {fresh: false}; S.flash = null; render(); }})];
+        kids.push(h("div", {class: "nav"}, b));
+        return kids;
+      }
+      if (S.customers.length > room) S.customers.length = room;
       var wrap = h("div", {class: "list", id: "custs"});
-      S.customers.forEach(function(c, i){
+      S.customers.forEach(function(c, idx){
         var row = h("div", {class: "row"}, [
-          h("span", {class: "num", text: String(i + 1)}),
-          h("input", {type: "text", autocomplete: "off", maxlength: "30", placeholder: "고객 이름", "aria-label": "고객 이름 " + (i + 1), value: c, "data-i": String(i),
-            oninput: function(e){ S.customers[i] = e.target.value; updateNav(); },
-            onkeydown: function(e){ if (e.key === "Enter"){ e.preventDefault(); if (stepValid()) next(); } }})
+          h("span", {class: "num", text: String(idx + 1)}),
+          h("input", {type: "text", autocomplete: "off", maxlength: "30", placeholder: "고객 이름", "aria-label": "고객 이름 " + (idx + 1), value: c,
+            oninput: function(e){ S.customers[idx] = e.target.value; touch(); },
+            onkeydown: function(e){ if (e.key === "Enter"){ e.preventDefault(); if (problem7().ok) submit(); } }})
         ]);
-        if (S.customers.length > 1) row.appendChild(h("button", {class: "btn icon", type: "button", "aria-label": "고객 " + (i + 1) + " 삭제", text: "✕", onclick: function(){
-          S.customers.splice(i, 1); render();
+        if (S.customers.length > 1) row.appendChild(h("button", {class: "btn icon", type: "button", "aria-label": "고객 " + (idx + 1) + " 삭제", text: "✕", onclick: function(){
+          S.customers.splice(idx, 1); render();
         }}));
         wrap.appendChild(row);
       });
       kids.push(wrap);
-      if (S.customers.length < 10) kids.push(h("button", {class: "btn add", type: "button", text: "+ 고객 추가", onclick: function(){
+      if (S.customers.length < room) kids.push(h("button", {class: "btn add", type: "button", text: "+ 고객 추가 (" + (room - S.customers.length) + "명 더 가능)", onclick: function(){
         S.customers.push(""); render(); var ins = card.querySelectorAll("#custs input"); if (ins.length) ins[ins.length - 1].focus();
       }}));
       kids.push(h("p", {class: "note", text: "입력하신 고객 이름은 세미나 참석 인원 확인과 운영 목적으로만 사용됩니다."}));
-      kids.push(navBar({label: "신청 내용 확인"}));
+      kids.push(msgLine());
+      kids.push(navBar({label: "신청하기", onNext: submit}));
+      return kids;
     }
-    else { // step 6: 확인
-      kids = [
-        h("div", {class: "progress", "aria-hidden": "true"}, [1,2,3,4,5].map(function(){ return h("span", {class: "on"}); })),
-        h("div", {class: "stepno", text: "마지막 확인"}),
-        h("h2", {id: "title", tabindex: "-1", text: "신청 내용을 확인해 주세요"}),
-        h("p", {class: "hint", text: "아래 내용으로 신청합니다."}),
-        summary(chosenSeminar())
-      ];
-      if (S.error) kids.push(h("p", {class: "err", role: "alert", text: S.error}));
-      var btns = [h("button", {class: "btn ghost", type: "button", text: "이전", onclick: function(){ go(5); }})];
-      nextBtn = h("button", {class: "btn primary", type: "button", onclick: submit});
-      nextBtn.appendChild(document.createTextNode("신청하기"));
-      btns.push(nextBtn);
-      kids.push(h("div", {class: "nav"}, btns));
+    // 변경 신청
+    kids = head(7, "변경할 고객을 선택해 주세요", "이 일정에 본인이 등록한 고객 중 이름을 바꿀 고객을 선택합니다.");
+    if (!cnt){
+      kids.push(h("div", {class: "empty", text: "이 일정에 등록한 고객이 없습니다. 이전 단계에서 '신규 신청'을 선택해 주세요."}));
+      kids.push(h("div", {class: "nav"}, [h("button", {class: "btn ghost", type: "button", text: "이전", onclick: function(){ go(6); }})]));
+      return kids;
     }
+    var lst = h("div", {class: "list", role: "radiogroup", "aria-label": "등록된 고객"});
+    S.mine.forEach(function(c){
+      lst.appendChild(radio("chg", String(c.id), S.changeId === c.id, c.customer_name, null, function(){
+        S.changeId = c.id; S.changeName = c.customer_name; S.error = ""; render();
+        var inp = document.getElementById("chgname"); if (inp){ inp.focus(); inp.select(); }
+      }));
+    });
+    kids.push(lst);
+    if (S.changeId != null){
+      kids.push(h("div", {class: "fgroup"}, [
+        h("label", {class: "field", for: "chgname", text: "변경할 이름"}),
+        h("input", {type: "text", id: "chgname", autocomplete: "off", maxlength: "30", placeholder: "새 이름", value: S.changeName,
+          oninput: function(e){ S.changeName = e.target.value; touch(); },
+          onkeydown: function(e){ if (e.key === "Enter"){ e.preventDefault(); if (problem7().ok) submit(); } }})
+      ]));
+    }
+    kids.push(msgLine());
+    kids.push(navBar({label: "변경하기", onNext: submit}));
+    return kids;
+  }
 
-    kids.forEach(function(k){ card.appendChild(k); });
+  // ---------- 신청자: 완료(명단 확인·수정) ----------
+  function custRow(c, i){
+    var inp = h("input", {type: "text", maxlength: "30", autocomplete: "off", "aria-label": "고객 이름 " + (i + 1), value: c.customer_name});
+    var save = h("button", {class: "btn primary sm", type: "button", text: "저장", disabled: true, "aria-label": "고객 " + (i + 1) + " 이름 저장"});
+    var cancel = h("button", {class: "btn danger sm", type: "button", text: "취소", "aria-label": "고객 " + (i + 1) + " 신청 취소"});
+    function can(){
+      var n = clean(inp.value);
+      return n !== c.customer_name && validName(n) && S.mine.every(function(o){ return o.id === c.id || o.customer_name !== n; });
+    }
+    inp.addEventListener("input", function(){ if (!S.busy) save.disabled = !can(); });
+    inp.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); if (!save.disabled) save.click(); } });
+    save.addEventListener("click", function(){ if (can()) mutate("update", {changes: [{id: c.id, customer_name: clean(inp.value)}]}, true, "고객 이름이 변경되었습니다."); });
+    cancel.addEventListener("click", function(){
+      askConfirm("신청을 취소할까요?", "'" + c.customer_name + "' 고객의 세미나 신청을 취소합니다.", "신청 취소").then(function(yes){
+        if (yes) mutate("cancel", {ids: [c.id]}, false, "'" + c.customer_name + "' 고객의 신청이 취소되었습니다.");
+      });
+    });
+    return h("div", {class: "crow"}, [h("span", {class: "num", text: String(i + 1)}), inp, save, cancel]);
+  }
+
+  // 이름 변경/취소 공통 처리. needConsent 이면 책임 고지 팝업을 먼저 띄운다.
+  function mutate(action, extra, needConsent, okMsg){
+    if (S.busy) return;
+    var go1 = needConsent ? askConsent() : Promise.resolve(true);
+    go1.then(function(yes){
+      if (!yes) return;
+      S.busy = true;
+      Array.prototype.forEach.call(card.querySelectorAll("button,input"), function(x){ x.disabled = true; });
+      var data = Object.assign(ident(), extra, {website: hpv()});
+      if (needConsent) data.consent = true;
+      api(action, data).then(function(j){
+        S.busy = false;
+        if (j.ok){ S.mine = j.customers || []; S.flash = {ok: true, msg: okMsg}; }
+        else {
+          S.flash = {ok: false, msg: j.error || "처리하지 못했습니다. 다시 시도해 주세요."};
+          if (j.status === 404 || j.status === 409){ render(); loadMineThenDone(); return; }
+        }
+        render();
+      });
+    });
+  }
+  function loadMineThenDone(){
+    var seq = ++mineSeq;
+    api("list", ident()).then(function(j){
+      if (seq !== mineSeq) return;
+      if (j.ok){ S.mine = j.customers || []; render(); }
+    });
+  }
+
+  function renderDone(){
+    var fresh = S.done.fresh;
+    var kids = [h("div", {class: "done"}, [
+      fresh ? h("div", {class: "check", text: "✓"}) : null,
+      h("h2", {id: "title", tabindex: "-1", text: fresh ? "신청이 완료되었습니다" : "등록된 고객 명단"})
+    ])];
+    if (S.flash) kids.push(h("p", {class: S.flash.ok ? "ok" : "err", role: "status", text: S.flash.msg}));
+    kids.push(h("div", {class: "gap14"}, [summary()]));
+    var mine = S.mine || [];
+    kids.push(h("h3", {text: "내가 등록한 고객 (" + mine.length + "/" + S.max + "명)"}));
+    if (!mine.length) kids.push(h("div", {class: "empty", text: "이 일정에 등록된 고객이 없습니다."}));
+    else {
+      kids.push(h("p", {class: "hint", text: "이름을 수정한 뒤 '저장'을 누르면 변경됩니다."}));
+      var rows = h("div", {class: "crows"});
+      mine.forEach(function(c, i){ rows.appendChild(custRow(c, i)); });
+      kids.push(rows);
+    }
+    if (slots() > 0) kids.push(h("button", {class: "btn add", type: "button", text: "+ 고객 추가 (" + slots() + "명 더 가능)", onclick: function(){
+      S.done = null; S.flash = null; S.mode = "new"; enter7();
+    }}));
+    kids.push(h("div", {class: "nav"}, [
+      h("button", {class: "btn ghost", type: "button", text: "처음으로", onclick: resetAll}),
+      h("button", {class: "btn primary", type: "button", text: "다른 세미나 신청", onclick: function(){
+        mineSeq++; S.done = null; S.flash = null; S.kind = ""; S.seminarId = ""; S.mode = ""; S.mine = null; S.mineLoad = "idle"; S.customers = [""]; S.step = 4; render();
+      }})
+    ]));
+    return kids;
+  }
+
+  // ---------- 제출 ----------
+  function submit(){
+    if (S.submitting || !problem7().ok) return;
+    askConsent().then(function(yes){
+      if (!yes) return;
+      S.submitting = true; S.error = "";
+      if (nextBtn) busyBtn(nextBtn, "접수 중…");
+      var isNew = S.mode === "new";
+      var data = Object.assign(ident(), {consent: true, website: hpv()});
+      if (isNew) data.customers = cleanedCustomers();
+      else data.changes = [{id: S.changeId, customer_name: clean(S.changeName)}];
+      api(isNew ? "create" : "update", data).then(function(j){
+        S.submitting = false;
+        if (j.ok){
+          S.mine = j.customers || []; S.mineLoad = "ready"; if (j.max) S.max = j.max;
+          S.done = {fresh: true};
+          S.flash = {ok: true, msg: isNew
+            ? (j.saved + "명이 신청되었습니다." + (j.duplicates ? " (이미 등록된 " + j.duplicates + "명은 제외)" : ""))
+            : "고객 이름이 변경되었습니다."};
+          render();
+        } else {
+          S.error = j.error || "신청에 실패했습니다. 다시 시도해 주세요.";
+          if (j.status === 400 || j.status === 404 || j.status === 409){ var keep = S.error; loadMineKeepError(keep); }
+          else render();
+        }
+      });
+    });
+  }
+  function loadMineKeepError(msg){
+    var seq = ++mineSeq;
+    render();
+    api("list", ident()).then(function(j){
+      if (seq !== mineSeq) return;
+      if (j.ok){ S.mine = j.customers || []; S.mineLoad = "ready"; if (j.max) S.max = j.max; }
+      S.error = msg; render();
+    });
+  }
+
+  // ---------- 렌더 ----------
+  function render(){
+    card.textContent = "";
+    nextBtn = null;
+    adminBtn.textContent = S.view === "admin" ? "신청 화면" : (A.token ? "관리자 화면" : "관리자");
+    var kids = S.view === "admin" ? renderAdmin() : (S.done ? renderDone() : renderStep());
+    kids.forEach(function(k){ if (k) card.appendChild(k); });
     updateNav();
-    var view = S.done ? "done" : S.step;
+    var view = S.view === "admin" ? "admin" + (A.form ? "-form" : "") : (S.done ? "done" : "s" + S.step);
     if (view !== lastView){
       lastView = view;
       var t = document.getElementById("title");
       if (t) t.focus({preventScroll: true});
-      if (S.step === 2 && !S.done){ var f = document.getElementById("fc"); if (f) f.focus(); }
+      if (view === "s2"){ var f = document.getElementById("fc"); if (f) f.focus(); }
+      if (view === "s3"){ var p = document.getElementById("phone"); if (p) p.focus(); }
       window.scrollTo({top: 0});
     }
-  }
-
-  function summary(sem){
-    var custs = S.done ? S.done.customers : cleanedCustomers();
-    var dl = h("dl", {class: "summary"});
-    function row(k, v){ dl.appendChild(h("div", null, [h("dt", {text: k}), h("dd", {text: v})])); }
-    row("지점", S.done ? S.done.branch : S.branch);
-    row("FC", S.done ? S.done.fc : clean(S.fc));
-    row("구분", sem ? kindLabel(sem.kind) : "");
-    row("일정", sem ? fmtDate(sem.starts_at) : "");
-    row("고객", custs.join(", ") + " (" + custs.length + "명)");
-    return dl;
-  }
-
-  function retryBox(){
-    return h("div", {class: "empty"}, [
-      h("p", {text: "정보를 불러오지 못했습니다. 네트워크를 확인해 주세요."}),
-      h("button", {class: "btn ghost", type: "button", text: "다시 시도", onclick: function(){ S.load = "loading"; render(); loadData(); }})
-    ]);
   }
 
   function loadData(){
@@ -329,39 +879,12 @@
       .then(function(j){
         clearTimeout(timer);
         if (!j.ok) throw new Error("bad");
-        S.branches = j.branches; S.seminars = j.seminars; S.load = "ready"; render();
+        S.branches = j.branches; S.seminars = j.seminars; if (j.max) S.max = j.max; S.load = "ready"; render();
       })
       .catch(function(){ clearTimeout(timer); S.load = "error"; render(); });
   }
 
-  function submit(){
-    if (S.submitting) return;
-    S.submitting = true; S.error = "";
-    nextBtn.disabled = true;
-    nextBtn.textContent = "";
-    nextBtn.appendChild(h("span", {class: "spin"}));
-    nextBtn.appendChild(document.createTextNode("접수 중…"));
-    var payload = {
-      seminar_id: S.seminarId, branch: S.branch, fc_name: clean(S.fc),
-      customers: cleanedCustomers(), website: document.getElementById("website").value
-    };
-    var sem = chosenSeminar();
-    fetch(API, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)})
-      .then(function(r){ return r.json().catch(function(){ return {ok: false, error: "응답을 확인할 수 없습니다."}; }); })
-      .then(function(j){
-        S.submitting = false;
-        if (j.ok){
-          S.done = {saved: j.saved, duplicates: j.duplicates, sem: sem, branch: payload.branch, fc: payload.fc_name, customers: payload.customers};
-        } else {
-          S.error = j.error || "신청에 실패했습니다. 다시 시도해 주세요.";
-        }
-        render();
-      })
-      .catch(function(){
-        S.submitting = false; S.error = "네트워크 오류로 신청하지 못했습니다. 다시 시도해 주세요."; render();
-      });
-  }
-
+  try { A.token = sessionStorage.getItem(TOKEN_KEY) || ""; } catch (e) { A.token = ""; }
   render();
   loadData();
 })();
