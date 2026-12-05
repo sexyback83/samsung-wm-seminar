@@ -47,6 +47,8 @@
   .opt .box small{display:block;margin-top:2px;font-weight:400;color:var(--muted);font-size:13px}
   .opt input:checked + .box{border-color:var(--brand);background:var(--brand-l);box-shadow:inset 0 0 0 1px var(--brand)}
   .opt input:focus-visible + .box{outline:3px solid #8db4ea;outline-offset:2px}
+  .opt.off input{cursor:not-allowed}
+  .opt.off .box{background:#f3f5f8;border-style:dashed;color:#a3acba}
   @media (max-width:400px){
     .opt .box{padding:10px 10px;font-size:14px}
     header h1{font-size:21px}
@@ -353,12 +355,13 @@
     var titleI = h("input", {type: "text", id: "a_title", maxlength: "60", autocomplete: "off", placeholder: "예) 12월 VIP 세미나", value: f.title, oninput: function(e){ f.title = e.target.value; }});
     var dtI = h("input", {type: "datetime-local", id: "a_dt", value: f.local, oninput: function(e){ f.local = e.target.value; }, onchange: function(e){ f.local = e.target.value; }});
     var venueI = h("input", {type: "text", id: "a_venue", maxlength: "80", autocomplete: "off", placeholder: "예) 강남 헤리티지센터 5층", value: f.venue, oninput: function(e){ f.venue = e.target.value; }});
+    var instI = h("input", {type: "text", id: "a_inst", maxlength: "30", autocomplete: "off", placeholder: "예) 김창재 지점장", value: f.instructor || "", oninput: function(e){ f.instructor = e.target.value; }});
     var openI = h("input", {type: "checkbox", id: "a_open", checked: f.is_open, onchange: function(e){ f.is_open = e.target.checked; }});
     saveBtn.addEventListener("click", function(){
       if (!f.local){ err.textContent = "일시를 입력해 주세요."; return; }
       err.textContent = "";
       saveBtn.disabled = true; saveBtn.textContent = "저장 중…";
-      var seminar = {kind: f.kind, title: clean(f.title), venue: clean(f.venue), starts_at: f.local + ":00+09:00", is_open: !!f.is_open};
+      var seminar = {kind: f.kind, title: clean(f.title), venue: clean(f.venue), instructor: clean(f.instructor), starts_at: f.local + ":00+09:00", is_open: !!f.is_open};
       if (f.id) seminar.id = f.id;
       adminCall("admin_seminar_save", {seminar: seminar}).then(function(j){
         if (j.ok){ A.seminars = j.seminars; A.form = null; A.msg = "저장되었습니다."; A.msgOk = true; render(); }
@@ -374,6 +377,7 @@
       adminField("제목", "a_title", titleI),
       adminField("일시 (한국시간)", "a_dt", dtI),
       adminField("장소", "a_venue", venueI),
+      adminField("강사", "a_inst", instI),
       h("div", {class: "fgroup"}, [
         h("label", {class: "chk"}, [openI, h("span", null, ["신청 접수 중", h("small", {text: "해제하면 신청 화면에서 숨겨집니다."})])])
       ]),
@@ -390,10 +394,11 @@
     return h("div", {class: "sem" + (past ? " past" : "")}, [
       h("div", {class: "semtop"}, [h("span", {class: "badge " + s.kind.toLowerCase(), text: s.kind}), h("span", {text: fmtDate(s.starts_at)})]),
       h("div", {class: "semmeta", text: s.title + (s.venue ? " · " + s.venue : "")}),
+      s.instructor ? h("div", {class: "semmeta", text: "강사 " + s.instructor}) : null,
       h("div", {class: "semmeta", text: "신청 " + s.applicants + "명 · " + status}),
       h("div", {class: "semact"}, [
         h("button", {class: "btn ghost sm", type: "button", text: "수정", onclick: function(){
-          A.form = {id: s.id, kind: s.kind, title: s.title || "", venue: s.venue || "", local: toKstInput(s.starts_at), is_open: !!s.is_open};
+          A.form = {id: s.id, kind: s.kind, title: s.title || "", venue: s.venue || "", instructor: s.instructor || "", local: toKstInput(s.starts_at), is_open: !!s.is_open};
           A.msg = ""; render();
         }}),
         h("button", {class: "btn danger sm", type: "button", text: "삭제", onclick: function(){
@@ -418,7 +423,7 @@
     if (A.msg) kids.push(h("p", {class: A.msgOk ? "ok" : "err", role: "status", text: A.msg}));
     if (A.form){ kids.push(adminForm()); return kids; }
     kids.push(h("button", {class: "btn add", type: "button", text: "+ 일정 추가", onclick: function(){
-      A.form = {id: null, kind: "VIP", title: "", venue: "", local: "", is_open: true}; A.msg = ""; render();
+      A.form = {id: null, kind: "JOB", title: "", venue: "", instructor: "", local: "", is_open: true}; A.msg = ""; render();
     }}));
     if (A.load === "loading") kids.push(h("div", {class: "empty", text: "불러오는 중…"}));
     else if (A.load === "error") kids.push(h("div", {class: "empty"}, [h("p", {text: "일정을 불러오지 못했습니다."}), h("button", {class: "btn ghost", type: "button", text: "다시 시도", onclick: loadAdmin})]));
@@ -535,11 +540,19 @@
   }
 
   // ---------- 신청자: 화면 조각 ----------
-  function radio(name, value, checked, title, sub, onPick){
-    return h("label", {class: "opt"}, [
-      h("input", {type: "radio", name: name, value: value, checked: checked, onchange: function(){ onPick(value); }}),
-      h("span", {class: "box"}, [title, sub ? h("small", {text: sub}) : null])
+  function radio(name, value, checked, title, sub, onPick, disabled){
+    var subs = !sub ? [] : (Array.isArray(sub) ? sub : [sub]);
+    return h("label", {class: "opt" + (disabled ? " off" : "")}, [
+      h("input", {type: "radio", name: name, value: value, checked: checked && !disabled, disabled: !!disabled, onchange: function(){ onPick(value); }}),
+      h("span", {class: "box"}, [title].concat(subs.map(function(t){ return h("small", {text: t}); })))
     ]);
+  }
+  // 신청 가능한 일정이 하나도 없는 구분은 선택할 수 없게 한다(일정을 불러온 뒤에만 판단)
+  function kindOff(k){
+    return S.load === "ready" && !S.seminars.some(function(x){ return x.kind === k; });
+  }
+  function seminarSub(s){
+    return [s.title + (s.venue ? " · " + s.venue : ""), s.instructor ? "강사 " + s.instructor : ""].filter(Boolean);
   }
   function head(stepNo, title, hint){
     var bars = [];
@@ -624,10 +637,14 @@
     }
     else if (n === 4){
       kids = head(4, "세미나를 선택해 주세요", null);
-      kids.push(h("div", {class: "grid", role: "radiogroup", "aria-label": "세미나 구분"}, [
-        radio("kind", "VIP", S.kind === "VIP", "VIP 세미나", null, function(v){ S.kind = v; updateNav(); }),
-        radio("kind", "JOB", S.kind === "JOB", "JOB 세미나", null, function(v){ S.kind = v; updateNav(); })
-      ]));
+      if (S.load === "error") kids.push(retryBox("정보를 불러오지 못했습니다. 네트워크를 확인해 주세요.", function(){ S.load = "loading"; render(); loadData(); }));
+      else {
+        kids.push(h("div", {class: "grid", role: "radiogroup", "aria-label": "세미나 구분"}, [
+          radio("kind", "VIP", S.kind === "VIP", "VIP 세미나", null, function(v){ S.kind = v; updateNav(); }, kindOff("VIP")),
+          radio("kind", "JOB", S.kind === "JOB", "JOB 세미나", null, function(v){ S.kind = v; updateNav(); }, kindOff("JOB"))
+        ]));
+        if (kindOff("VIP") && kindOff("JOB")) kids.push(h("div", {class: "empty gap14", text: "현재 신청 가능한 세미나 일정이 없습니다."}));
+      }
       kids.push(navBar());
     }
     else if (n === 5){
@@ -640,7 +657,7 @@
         else {
           var l5 = h("div", {class: "list", role: "radiogroup", "aria-label": "세미나 일정"});
           list.forEach(function(s){
-            l5.appendChild(radio("sem", s.id, S.seminarId === s.id, fmtDate(s.starts_at), s.title + (s.venue ? " · " + s.venue : ""), function(v){ S.seminarId = v; updateNav(); }));
+            l5.appendChild(radio("sem", s.id, S.seminarId === s.id, fmtDate(s.starts_at), seminarSub(s), function(v){ S.seminarId = v; updateNav(); }));
           });
           kids.push(l5);
         }

@@ -376,10 +376,11 @@ async function actAdminSave(body: any) {
   const kind = KINDS.includes(s.kind) ? (s.kind as string) : fail(400, "구분(VIP/JOB)을 선택해 주세요.");
   const title = cleanText(s.title, 60, "제목") || (kind === "VIP" ? "VIP 세미나" : "잡 세미나");
   const venue = cleanText(s.venue, 80, "장소") || null;
+  const instructor = cleanText(s.instructor, 30, "강사") || null;
   if (typeof s.starts_at !== "string" || Number.isNaN(Date.parse(s.starts_at))) fail(400, "일시를 입력해 주세요.");
   const starts_at = new Date(s.starts_at).toISOString();
   const is_open = s.is_open !== false;
-  const row = { kind, title, venue, starts_at, is_open };
+  const row = { kind, title, venue, instructor, starts_at, is_open };
 
   if (s.id) {
     const id = uuid(s.id, "잘못된 일정입니다.");
@@ -415,7 +416,7 @@ Deno.serve(async (req: Request) => {
     if (req.method === "GET") {
       const { data, error } = await db
         .from("seminars")
-        .select("id, kind, title, starts_at, venue")
+        .select("id, kind, title, starts_at, venue, instructor")
         .eq("is_open", true)
         .gt("starts_at", new Date().toISOString())
         .order("starts_at", { ascending: true });
